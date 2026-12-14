@@ -443,12 +443,13 @@ bool load_elf(const std::string &path, std::uint32_t &entry) {
     const auto u32 = [&](std::size_t o) { std::uint32_t v; std::memcpy(&v, data.data() + o, 4); return v; };
     const auto u16 = [&](std::size_t o) { std::uint16_t v; std::memcpy(&v, data.data() + o, 2); return v; };
     entry = u32(24);
-    const std::uint32_t phoff = u32(28);
+    const std::uint64_t phoff = u32(28);
     for (std::uint32_t i = 0; i < u16(44); ++i) {
-        const std::size_t ph = phoff + i * u16(42);
+        const std::uint64_t ph = phoff + std::uint64_t{i} * u16(42);
+        if (ph + 32 > data.size()) return false;
         if (u32(ph) != 1) continue;
         const std::uint32_t offset = u32(ph + 4), vaddr = physical(u32(ph + 8)), filesz = u32(ph + 16), memsz = u32(ph + 20);
-        if (vaddr + memsz > kRamSize || offset + filesz > data.size()) return false;
+        if (filesz > memsz || std::uint64_t{vaddr} + memsz > kRamSize || std::uint64_t{offset} + filesz > data.size()) return false;
         std::memcpy(g_ram + vaddr, data.data() + offset, filesz);
         watch_span(vaddr, filesz, "boot:load_exec");
         std::memset(g_ram + vaddr + filesz, 0, memsz - filesz);

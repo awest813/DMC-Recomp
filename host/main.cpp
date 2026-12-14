@@ -37,10 +37,11 @@ LONG WINAPI crash_handler(EXCEPTION_POINTERS *info) {
 
 int usage() {
     std::fprintf(stderr,
-                 "usage: ps2run <elf> [--arg text]... [--frames n] [--ntsc] [--misses file]\n"
+                 "usage: ps2run <elf> [--arg text]... [--frames n] [--misses file]\n"
                  "              [--disc image.iso] [--memcard card.ps2] [--pal | --ntsc] [--trace-syscalls] [--trace-io] [--trace-threads]\n"
                  "              [--trace-iop] [--trace-iop-hle] [--frames-dir dir] [--frame-every n]\n"
-                 "              [--press frame:button[+button][:frames]]... [--window] [--fullscreen]\n"
+                 "              [--press frame:button[+button][:frames]]... [--axis frame:lx|ly|rx|ry:value[:frames]]...\n"
+                 "              [--window] [--fullscreen]\n"
                  "              [--save-state frame:file] [--load-state file] [--widescreen] [--patches file]\n");
     return 2;
 }

@@ -29,7 +29,7 @@ Port Devil May Cry (`SLUS_202.16`) to the browser through this static-recompilat
 
 `build/native-dmc/ps2run.exe <elf> --disc <iso> --memcard <card.ps2> [options]`
 
-- `--frames N` halts at frame N. `--press frame:button[+button][:frames]` scripts input; buttons: `cross circle square triangle start select up down left right l1 r1 l2 r2 l3 r3` and stick directions `lup ldown lleft lright`.
+- `--frames N` halts at frame N. `--press frame:button[+button][:frames]` scripts input; buttons: `cross circle square triangle start select up down left right l1 r1 l2 r2 l3 r3` and stick directions `lup ldown lleft lright`. `--axis frame:lx|ly|rx|ry:value[:frames]` holds one analog axis at a raw value (0-255, 0x80 centre; default 6 frames).
 - `--frames-dir dir --frame-every n` dumps PPM frames (the directory must exist). `--misses file` writes unresolved guest addresses; check it after exploratory runs.
 - `--save-state N:file` saves at frame N; it is checked after the frame-limit halt, so use `--frames N+1`. `--load-state file` resumes; frame numbers stay absolute.
 - `--window` / `--fullscreen` (SDL build), `--widescreen`, `--trace-syscalls`, `--trace-threads`, `--trace-iop` (very large), `--trace-iop-hle`.
