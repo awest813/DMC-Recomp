@@ -748,3 +748,9 @@ The coverage report exposed 62 interpreter calls in castle-door and 122 in castl
 The optional PS2_VU_CHECK comparison still reports flag-state differences in the castle cases, including pre-existing compiled programs that emit no flag reads or writes. Reported samples match VF/VI values, Q/P/I/R and VU memory. This is consistent with the generator's flag-elimination optimization, but correctness across program boundaries requires further review. Full bit-exact equivalence is not established by the frame or coverage checks.
 
 The VU code-generation checks passed all eight native and eight Wasm cases. Launcher checks and all eight native CTests passed. The earlier regression timeout change had broken an existing test's two-argument run_case call and stderr mock. Restored its default timeout, updated the mock for the log sink, and added timeout and compilation-coverage regressions. All ten harness tests pass. Combat, the game's first formatted-card save/load, physical controller feel and full-game progression remain open.
+
+## 2026-12-14 - Disc-free audit under sanitizers
+
+Built the recompilers and disc-free tests on Linux with clang 18, including an AddressSanitizer + UndefinedBehaviorSanitizer build. Six of seven CTests aborted under UBSan: `state::Reader::bytes` called `memcpy` with the null `data()` of an empty vector (size 0) when restoring IOP VBlank handlers. Harmless in practice but undefined; it now returns early for empty transfers. All seven CTests, the raster bench (checksum `74885681BD3A555B`) and the 16 VU code-generation cases pass sanitizer-clean; no game run was possible in this environment, so `dmc_regress.py` was not run.
+
+Also removed the two non-GPU build warnings in `gs.cpp`, a misleading-indentation `break` in `vurecomp.cpp` (behavior unchanged), two unused names flagged by pyflakes, and made `test_native_session.py` list missing build/disc/state prerequisites instead of failing with a traceback.

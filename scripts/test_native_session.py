@@ -17,9 +17,14 @@ args = parser.parse_args()
 if args.seconds < 3:
     parser.error('--seconds must be at least 3 so the quick-save point is reached')
 root = Path(__file__).resolve().parents[1]
+runner = root / 'build/native-dmc/ps2run.exe'
+required = [runner, root / 'build/native-dmc/ps2_native_host.exe', root / 'games/dmc/disc/SLUS_202.16',
+            root.parent / 'Devil May Cry.iso', root / 'games/dmc/ground17000.ps2']
+missing = [str(p) for p in required if not p.exists()]
+if missing:
+    parser.exit(2, 'Missing prerequisites (see HANDOFF.md > Build):\n  ' + '\n  '.join(missing) + '\n')
 out = root / 'games/dmc/native-stability'
 out.mkdir(parents=True, exist_ok=True)
-runner = root / 'build/native-dmc/ps2run.exe'
 base = [str(runner), str(root / 'games/dmc/disc/SLUS_202.16'), '--disc', str(root.parent / 'Devil May Cry.iso'), '--memcard', str(out / 'test-card.ps2')]
 env = os.environ.copy()
 if os.name == 'nt':

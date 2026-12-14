@@ -28,8 +28,6 @@ BATTLE_BIT = 0x80000
 
 
 def state_frame(path):
-    with open(path, 'rb') as f:
-        head = f.read(64)
     m = re.search(rb'(\d{4,7})', os.path.basename(path).encode())
     return int(m.group(1)) if m else None
 

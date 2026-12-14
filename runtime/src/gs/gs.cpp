@@ -53,7 +53,7 @@ std::uint64_t g_primitives = 0;
 bool gpu_on() { return gpu::mode() != gpu::Mode::off; }
 bool cpu_raster() { return gpu::mode() != gpu::Mode::primary; }
 #else
-constexpr bool gpu_on() { return false; }
+[[maybe_unused]] constexpr bool gpu_on() { return false; }
 constexpr bool cpu_raster() { return true; }
 #endif
 
@@ -802,6 +802,7 @@ bool present(const DisplayRegs &r) {
                                  static_cast<std::uint32_t>(fb >> 32) & 0x7FFu, static_cast<std::uint32_t>(fb >> 43) & 0x7FFu, width, height, (r.smode2 & 3u) == 3u};
     return gpu::present(src);
 #else
+    (void)r;
     return false;
 #endif
 }

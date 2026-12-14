@@ -76,7 +76,7 @@ CASES = [
 
 
 def mean_p99(a, b):
-    from PIL import Image, ImageChops
+    from PIL import ImageChops
     if a.size != b.size:
         return 255.0, 255
     d = ImageChops.difference(a.convert('RGB'), b.convert('RGB'))
